@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: task-api                          # アプリの名前
+  datasource: # DBへのつなぎ方
+    url: ${SPRING_DATASOURCE_URL}           # 接続先（どのDBか）
+    username: ${SPRING_DATASOURCE_USERNAME} # DBのユーザー名
+    password: ${SPRING_DATASOURCE_PASSWORD} # DBのパスワード
+    driver-class-name: org.postgresql.Driver   # PostgreSQLにつなぐための部品
+  flyway: # 起動時にSQLを自動で実行する機能
+    enabled: true                           # 使う
+    locations: classpath:db/migration       # SQLファイルを置く場所

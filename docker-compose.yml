@@ -1,4 +1,18 @@
 services: # Docker Composeで管理するサービス(コンテナ)
+
+  app: # Springアプリのコンテナ（今回追加）
+    build:
+      context: .                     # このフォルダのDockerfileからイメージを作る
+    container_name: task-app         # コンテナの名前
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db                           # dbを先に起動する
+    environment: # Springに教えるDBの情報
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/task_db   # どのDBか
+      SPRING_DATASOURCE_USERNAME: postgres                       # ユーザー名
+      SPRING_DATASOURCE_PASSWORD: password                       # パスワード
+
   db: # サービス名
     image: postgres:16               # PostgreSQLのバージョン16を使う
     container_name: task-postgres    # コンテナの名前
@@ -7,7 +21,7 @@ services: # Docker Composeで管理するサービス(コンテナ)
     environment: # どんなDBを作るかを伝える
       POSTGRES_DB: task_db           # DBの名前
       POSTGRES_USER: postgres        # ユーザー名
-      POSTGRES_PASSWORD: password    # パスワード（練習用）
+      POSTGRES_PASSWORD: password    # パスワード
     volumes:
       - postgres_data:/var/lib/postgresql/data   # データをボリュームに保存する
 
