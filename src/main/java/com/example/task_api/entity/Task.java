@@ -14,4 +14,8 @@ public record Task(
         LocalDateTime createdAt, // 作成日時
         LocalDateTime updatedAt  // 更新日時
 ) {
+    public static Task create(String content, TaskStatus status) {
+        LocalDateTime now = LocalDateTime.now();              // 今の日時を取る
+        return new Task(null, content, status, now, now);     // idは空、日時は両方とも今
+    }
 }

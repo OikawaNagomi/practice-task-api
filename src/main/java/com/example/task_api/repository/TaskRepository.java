@@ -20,4 +20,8 @@ public class TaskRepository {
     public Optional<Task> findById(Long id) {   // 見つからないかもしれない1件を返す
         return taskDao.findById(id);            // idで1件取り出してもらう
     }
+
+    public Task save(Task task) {        // タスクを保存する
+        return taskDao.save(task);       // Daoに頼み、idが付いたTaskを受け取る
+    }
 }

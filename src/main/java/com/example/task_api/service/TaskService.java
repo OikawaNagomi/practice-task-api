@@ -1,6 +1,8 @@
 package com.example.task_api.service;
 
+import com.example.task_api.dto.TaskCreateRequest;
 import com.example.task_api.dto.TaskDto;
+import com.example.task_api.entity.Task;
 import com.example.task_api.exception.ResourceNotFoundException;  // 404用の例外
 import com.example.task_api.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;                            // コンストラクタを自動で作る
@@ -26,5 +28,12 @@ public class TaskService {
         return taskRepository.findById(id)         // 1件入りの箱か、空の箱を受け取る
                 .map(TaskDto::from)                // 中身があれば、TaskDtoに詰め替える
                 .orElseThrow(() -> new ResourceNotFoundException("指定されたタスクが見つかりません"));  // 空なら例外を投げる
+    }
+
+    @Transactional                                   // 書き込みもする処理
+    public TaskDto create(TaskCreateRequest request) {
+        Task task = Task.create(request.content(), request.status());   // 送られてきた2項目からTaskを作る
+        Task savedTask = taskRepository.save(task);                     // 保存し、idが付いたTaskを受け取る
+        return TaskDto.from(savedTask);                                 // 返す形に詰め替える
     }
 }

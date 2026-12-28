@@ -12,6 +12,7 @@ services: # Docker Composeで管理するサービス(コンテナ)
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/task_db   # どのDBか
       SPRING_DATASOURCE_USERNAME: postgres                       # ユーザー名
       SPRING_DATASOURCE_PASSWORD: password                       # パスワード
+      TZ: Asia/Tokyo                                             # 日本時間で動かす
 
   db: # サービス名
     image: postgres:16               # PostgreSQLのバージョン16を使う

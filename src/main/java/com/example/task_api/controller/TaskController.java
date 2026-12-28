@@ -1,12 +1,11 @@
 package com.example.task_api.controller;
 
+import com.example.task_api.dto.TaskCreateRequest;
 import com.example.task_api.dto.TaskDto;
 import com.example.task_api.service.TaskService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -24,5 +23,11 @@ public class TaskController {
     @GetMapping("/{id}")                     // GET /api/tasks/1 などで動く
     public TaskDto findById(@PathVariable Long id) {   // URLの中のidを受け取る
         return taskService.findById(id);     // Serviceに頼み、結果を返す
+    }
+
+    @PostMapping                                     // POST /api/tasks で動く
+    @ResponseStatus(HttpStatus.CREATED)              // 成功したら201を返す
+    public TaskDto create(@RequestBody TaskCreateRequest request) {   // 送られてきたJSONを受け取る
+        return taskService.create(request);          // Serviceに頼み、結果を返す
     }
 }
