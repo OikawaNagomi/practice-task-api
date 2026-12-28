@@ -24,4 +24,8 @@ public class TaskRepository {
     public Task save(Task task) {        // タスクを保存する
         return taskDao.save(task);       // Daoに頼み、idが付いたTaskを受け取る
     }
+
+    public void deleteById(Long id) {    // idで1件削除する。返すものはない
+        taskDao.deleteById(id);          // Daoに頼む
+    }
 }

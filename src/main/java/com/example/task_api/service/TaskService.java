@@ -46,4 +46,11 @@ public class TaskService {
         Task savedTask = taskRepository.save(updatedTask);   // 保存する
         return TaskDto.from(savedTask);                  // 返す形に詰め替える
     }
+
+    @Transactional
+    public void delete(Long id) {
+        taskRepository.findById(id)                  // まず、idでタスクを探す
+                .orElseThrow(() -> new ResourceNotFoundException("指定されたタスクが見つかりません"));  // なければ404
+        taskRepository.deleteById(id);               // あれば削除する
+    }
 }

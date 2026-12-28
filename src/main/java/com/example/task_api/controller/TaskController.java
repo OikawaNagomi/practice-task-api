@@ -38,4 +38,10 @@ public class TaskController {
             @RequestBody TaskUpdateRequest request) {   // 送られてきたJSONを受け取る
         return taskService.update(id, request);      // Serviceに頼み、結果を返す
     }
+
+    @DeleteMapping("/{id}")                          // DELETE /api/tasks/3 などで動く
+    @ResponseStatus(HttpStatus.NO_CONTENT)           // 成功したら204を返す
+    public void delete(@PathVariable Long id) {      // 返すものがないのでvoid
+        taskService.delete(id);                      // Serviceに頼む
+    }
 }
