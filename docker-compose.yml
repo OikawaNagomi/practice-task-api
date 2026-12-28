@@ -1,6 +1,6 @@
 services: # Docker Composeで管理するサービス(コンテナ)
 
-  app: # Springアプリのコンテナ（今回追加）
+  app: # Springアプリのコンテナ
     build:
       context: .                     # このフォルダのDockerfileからイメージを作る
     container_name: task-app         # コンテナの名前
