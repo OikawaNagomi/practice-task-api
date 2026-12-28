@@ -1,6 +1,7 @@
 package com.example.task_api.service;
 
 import com.example.task_api.dto.TaskDto;
+import com.example.task_api.exception.ResourceNotFoundException;  // 404用の例外
 import com.example.task_api.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;                            // コンストラクタを自動で作る
 import org.springframework.stereotype.Service;                    // @Serviceを使う
@@ -18,5 +19,12 @@ public class TaskService {
         return taskRepository.findAll().stream()   // 全件取り出し、1件ずつ流す
                 .map(TaskDto::from)                // TaskをTaskDtoに詰め替える
                 .toList();                         // Listに戻す
+    }
+
+    @Transactional(readOnly = true)                // 読み取りだけの処理
+    public TaskDto findById(Long id) {
+        return taskRepository.findById(id)         // 1件入りの箱か、空の箱を受け取る
+                .map(TaskDto::from)                // 中身があれば、TaskDtoに詰め替える
+                .orElseThrow(() -> new ResourceNotFoundException("指定されたタスクが見つかりません"));  // 空なら例外を投げる
     }
 }

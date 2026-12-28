@@ -4,6 +4,7 @@ import com.example.task_api.dto.TaskDto;
 import com.example.task_api.service.TaskService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,5 +19,10 @@ public class TaskController {
     @GetMapping                              // GETで呼ばれたら動く
     public List<TaskDto> getTasks() {
         return taskService.getTasks();       // Serviceに頼み、結果を返す
+    }
+
+    @GetMapping("/{id}")                     // GET /api/tasks/1 などで動く
+    public TaskDto findById(@PathVariable Long id) {   // URLの中のidを受け取る
+        return taskService.findById(id);     // Serviceに頼み、結果を返す
     }
 }

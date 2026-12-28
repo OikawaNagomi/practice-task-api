@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;              // コンストラクタを�
 import org.springframework.stereotype.Repository;   // @Repositoryを使う
 
 import java.util.List;
+import java.util.Optional;                          // Optionalを使う
 
 @Repository                      // DBのデータを扱うクラスだとSpringに伝える
 @RequiredArgsConstructor         // finalの項目を受け取るコンストラクタを自動で作る
@@ -14,5 +15,9 @@ public class TaskRepository {
 
     public List<Task> findAll() {             // タスクを全件返す
         return taskDao.findAllByOrderByIdAsc();   // idの小さい順に取り出してもらう
+    }
+
+    public Optional<Task> findById(Long id) {   // 見つからないかもしれない1件を返す
+        return taskDao.findById(id);            // idで1件取り出してもらう
     }
 }
