@@ -2,6 +2,7 @@ package com.example.task_api.service;
 
 import com.example.task_api.dto.TaskCreateRequest;
 import com.example.task_api.dto.TaskDto;
+import com.example.task_api.dto.TaskUpdateRequest;
 import com.example.task_api.entity.Task;
 import com.example.task_api.exception.ResourceNotFoundException;  // 404用の例外
 import com.example.task_api.repository.TaskRepository;
@@ -23,7 +24,7 @@ public class TaskService {
                 .toList();                         // Listに戻す
     }
 
-    @Transactional(readOnly = true)                // 読み取りだけの処理
+    @Transactional(readOnly = true)
     public TaskDto findById(Long id) {
         return taskRepository.findById(id)         // 1件入りの箱か、空の箱を受け取る
                 .map(TaskDto::from)                // 中身があれば、TaskDtoに詰め替える
@@ -35,5 +36,14 @@ public class TaskService {
         Task task = Task.create(request.content(), request.status());   // 送られてきた2項目からTaskを作る
         Task savedTask = taskRepository.save(task);                     // 保存し、idが付いたTaskを受け取る
         return TaskDto.from(savedTask);                                 // 返す形に詰め替える
+    }
+
+    @Transactional
+    public TaskDto update(Long id, TaskUpdateRequest request) {
+        Task existingTask = taskRepository.findById(id)     // idで今のタスクを探す
+                .orElseThrow(() -> new ResourceNotFoundException("指定されたタスクが見つかりません"));  // なければ404
+        Task updatedTask = existingTask.update(request.content(), request.status());   // 新しい内容にする
+        Task savedTask = taskRepository.save(updatedTask);   // 保存する
+        return TaskDto.from(savedTask);                  // 返す形に詰め替える
     }
 }

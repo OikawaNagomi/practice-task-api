@@ -2,6 +2,7 @@ package com.example.task_api.controller;
 
 import com.example.task_api.dto.TaskCreateRequest;
 import com.example.task_api.dto.TaskDto;
+import com.example.task_api.dto.TaskUpdateRequest;
 import com.example.task_api.service.TaskService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -29,5 +30,12 @@ public class TaskController {
     @ResponseStatus(HttpStatus.CREATED)              // 成功したら201を返す
     public TaskDto create(@RequestBody TaskCreateRequest request) {   // 送られてきたJSONを受け取る
         return taskService.create(request);          // Serviceに頼み、結果を返す
+    }
+
+    @PutMapping("/{id}")                             // PUT /api/tasks/3 などで動く
+    public TaskDto update(
+            @PathVariable Long id,                   // URLの中のidを受け取る
+            @RequestBody TaskUpdateRequest request) {   // 送られてきたJSONを受け取る
+        return taskService.update(id, request);      // Serviceに頼み、結果を返す
     }
 }

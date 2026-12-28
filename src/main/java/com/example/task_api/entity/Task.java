@@ -16,6 +16,22 @@ public record Task(
 ) {
     public static Task create(String content, TaskStatus status) {
         LocalDateTime now = LocalDateTime.now();              // 今の日時を取る
-        return new Task(null, content, status, now, now);     // idは空、日時は両方とも今
+        return new Task(
+                null,                // idは空
+                content,
+                status,
+                now,                    // 今の日時
+                now                     // 今の日時
+        );
+    }
+
+    public Task update(String content, TaskStatus status) {
+        return new Task(
+                this.id,                // idは元のまま
+                content,                // 新しい内容
+                status,                 // 新しい状態
+                this.createdAt,         // 作成日時は元のまま
+                LocalDateTime.now()     // 更新日時は今の日時
+        );
     }
 }
