@@ -1,8 +1,8 @@
 package com.example.task_api.dto;
 
-import com.example.task_api.entity.TaskStatus;   // 状態の型
 import jakarta.validation.constraints.NotBlank;  // 空文字や空白だけを禁止する
 import jakarta.validation.constraints.NotNull;   // nullを禁止する
+import jakarta.validation.constraints.Pattern;   // 決まった形の文字だけを許す
 import jakarta.validation.constraints.Size;      // 文字数を制限する
 
 public record TaskUpdateRequest(
@@ -11,6 +11,8 @@ public record TaskUpdateRequest(
         String content,
 
         @NotNull(message = "ステータスを入力してください。")              // 必須（文字以外用）
-        TaskStatus status
+        @Pattern(regexp = "TODO|IN_PROGRESS|DONE",                      // 3つのどれか
+                message = "ステータスはTODO、IN_PROGRESS、DONEのいずれかを入力してください。")
+        String status
 ) {
 }

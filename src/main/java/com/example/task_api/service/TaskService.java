@@ -4,6 +4,7 @@ import com.example.task_api.dto.TaskCreateRequest;
 import com.example.task_api.dto.TaskDto;
 import com.example.task_api.dto.TaskUpdateRequest;
 import com.example.task_api.entity.Task;
+import com.example.task_api.entity.TaskStatus;
 import com.example.task_api.exception.ResourceNotFoundException;  // 404用の例外
 import com.example.task_api.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;                            // コンストラクタを自動で作る
@@ -33,7 +34,7 @@ public class TaskService {
 
     @Transactional                                   // 書き込みもする処理
     public TaskDto create(TaskCreateRequest request) {
-        Task task = Task.create(request.content(), request.status());   // 送られてきた2項目からTaskを作る
+        Task task = Task.create(request.content(), TaskStatus.valueOf(request.status()));   // 文字をTaskStatusに変えて渡す
         Task savedTask = taskRepository.save(task);                     // 保存し、idが付いたTaskを受け取る
         return TaskDto.from(savedTask);                                 // 返す形に詰め替える
     }
@@ -42,7 +43,7 @@ public class TaskService {
     public TaskDto update(Long id, TaskUpdateRequest request) {
         Task existingTask = taskRepository.findById(id)     // idで今のタスクを探す
                 .orElseThrow(() -> new ResourceNotFoundException("指定されたタスクが見つかりません"));  // なければ404
-        Task updatedTask = existingTask.update(request.content(), request.status());   // 新しい内容にする
+        Task updatedTask = existingTask.update(request.content(), TaskStatus.valueOf(request.status()));  // 文字をTaskStatusに変えて渡す
         Task savedTask = taskRepository.save(updatedTask);   // 保存する
         return TaskDto.from(savedTask);                  // 返す形に詰め替える
     }
